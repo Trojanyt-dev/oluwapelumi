@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Oluwapelumi ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#D4AF37;--gold-light:#F5E6A3;--rose:#C8726E;
+  --cream:#F5F0E8;--navy:#0A0F2E;--midnight:#060B1E;
+  --champagne:#F7E7CE;--lavender:#9B8EC4;
+}
+html{scroll-behavior:smooth}
+body{background:var(--midnight);color:var(--cream);font-family:'Montserrat',sans-serif;overflow-x:hidden;cursor:default}
+
+#stars-canvas,#petals-canvas,#fireworks-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none}
+#stars-canvas{z-index:0}
+#petals-canvas{z-index:1}
+#fireworks-canvas{z-index:10}
+
+.page{position:relative;z-index:2}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative}
+.subtitle{font-family:'Montserrat',sans-serif;font-weight:300;font-size:clamp(.65rem,2vw,.85rem);letter-spacing:.45em;text-transform:uppercase;color:var(--gold);opacity:0;animation:fadeUp 1s ease .5s forwards}
+.golden-line{width:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1rem auto;animation:expandLine 1.5s ease 1s forwards}
+@keyframes expandLine{to{width:140px}}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,12vw,9rem);font-weight:300;line-height:1;background:linear-gradient(135deg,#D4AF37,#F5E6A3,#C8A84B,#D4AF37,#A67C00);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:0;animation:fadeUp 1.2s ease .9s forwards,shimmer 6s linear 2s infinite}
+.hero-tagline{font-family:'Cormorant Garamond',serif;font-size:clamp(1.2rem,4vw,2.8rem);font-weight:300;font-style:italic;color:var(--champagne);opacity:0;animation:fadeUp 1.2s ease 1.3s forwards;margin-top:.5rem}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:0;animation:fadeUp 1s ease 2.8s forwards}
+.scroll-hint span{font-size:.6rem;letter-spacing:.4em;color:rgba(212,175,55,.4);text-transform:uppercase}
+.scroll-line{width:1px;height:44px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollPulse 2s ease infinite}
+@keyframes scrollPulse{0%,100%{opacity:.2}50%{opacity:1}}
+
+/* ── DIVIDER ── */
+.divider{display:flex;align-items:center;gap:1.5rem;max-width:600px;margin:0 auto;padding:0 2rem}
+.divider-line{flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(212,175,55,.3))}
+.divider-line.right{background:linear-gradient(to left,transparent,rgba(212,175,55,.3))}
+.divider-diamond{width:6px;height:6px;background:var(--gold);transform:rotate(45deg);opacity:.6}
+
+/* ── CAKE SECTION ── */
+.cake-section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4rem 2rem;text-align:center}
+.cake-instruction{font-size:.75rem;letter-spacing:.4em;color:var(--gold);text-transform:uppercase;margin-bottom:2rem;animation:breathe 2.5s ease infinite}
+@keyframes breathe{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.02)}}
+.cake-wrap{cursor:pointer;position:relative;display:inline-block;transition:transform .2s ease}
+.cake-wrap:hover{transform:scale(1.02)}
+.cake-glow{position:absolute;top:50px;left:50%;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,0,.35),transparent 70%);pointer-events:none;animation:glowPulse .8s ease infinite alternate}
+@keyframes glowPulse{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.3)}}
+
+.candle-flame{transform-origin:50% 100%;animation:flicker .12s ease-in-out infinite alternate}
+@keyframes flicker{0%{transform:scaleX(1) scaleY(1) rotate(-3deg);opacity:.95}100%{transform:scaleX(.9) scaleY(1.1) rotate(3deg);opacity:1}}
+
+.wish-reveal{display:none;margin-top:2.5rem;animation:fadeUp .8s ease forwards}
+.wish-reveal.show{display:block}
+
+/* ── SECTION COMMON ── */
+.section-label{font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;color:rgba(212,175,55,.6);margin-bottom:.75rem}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,5vw,3.5rem);font-weight:300;color:var(--cream);line-height:1.2}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ── MESSAGES ── */
+.messages-section{padding:7rem 2rem;max-width:820px;margin:0 auto}
+.msg-card{background:rgba(255,255,255,.025);border:1px solid rgba(212,175,55,.15);border-radius:2px;padding:2.5rem 3rem;margin:3rem 0;position:relative;overflow:hidden}
+.msg-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(212,175,55,.04),transparent);pointer-events:none}
+.msg-card::before{content:'"';position:absolute;top:-1.2rem;left:1.5rem;font-family:'Cormorant Garamond',serif;font-size:7rem;color:var(--gold);opacity:.15;line-height:1;pointer-events:none}
+.msg-text{font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,2.5vw,1.4rem);font-weight:300;line-height:1.9;color:var(--champagne);font-style:italic;position:relative;z-index:1}
+.msg-rule{width:40px;height:1px;background:var(--gold);margin-top:1.5rem;opacity:.6}
+
+/* ── WORDS CLOUD ── */
+.words-section{padding:6rem 2rem;text-align:center}
+.words-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:1.2rem;max-width:900px;margin:3rem auto}
+.word-pill{padding:.55rem 1.5rem;border:1px solid rgba(212,175,55,.25);border-radius:50px;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(212,175,55,.8);transition:all .4s ease;cursor:default}
+.word-pill:hover{background:rgba(212,175,55,.08);border-color:var(--gold);color:var(--gold);transform:scale(1.05)}
+
+/* ── FINALE ── */
+.finale{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem}
+.finale-big{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,9vw,7rem);font-weight:300;line-height:1.15;background:linear-gradient(135deg,#D4AF37,#F5E6A3,#C8726E,#D4AF37);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 5s linear infinite}
+.celebrate-btn{margin-top:3rem;padding:.9rem 2.5rem;background:transparent;border:1px solid rgba(212,175,55,.5);color:var(--gold);font-family:'Montserrat',sans-serif;font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;cursor:pointer;transition:all .3s ease;border-radius:1px}
+.celebrate-btn:hover{background:rgba(212,175,55,.1);border-color:var(--gold)}
+
+/* ── SPARKLE PARTICLE ── */
+.sp{position:fixed;pointer-events:none;z-index:200;border-radius:50%}
+</style>
+</head>
+<body>
+
+<canvas id="stars-canvas"></canvas>
+<canvas id="petals-canvas"></canvas>
+<canvas id="fireworks-canvas"></canvas>
+
+<div class="page">
+
+  <!-- ══ HERO ══ -->
+  <section class="hero">
+    <p class="subtitle">A celebration of someone extraordinary</p>
+    <div class="golden-line"></div>
+    <h1 class="hero-name">Oluwapelumi</h1>
+    <div class="golden-line" style="animation-delay:1.1s"></div>
+    <p class="hero-tagline">Today, the universe pauses just for you</p>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ══ CAKE ══ -->
+  <section class="cake-section">
+    <p class="cake-instruction reveal in" id="cake-instr">Click the candle · Make a wish</p>
+
+    <div class="cake-wrap" id="cake" onclick="blowCandle()">
+      <div class="cake-glow" id="glow"></div>
+      <svg width="280" height="400" viewBox="0 0 280 400" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- Plate shadow -->
+        <ellipse cx="140" cy="375" rx="110" ry="12" fill="rgba(212,175,55,.08)"/>
+
+        <!-- BOTTOM TIER -->
+        <rect x="30" y="285" width="220" height="88" rx="5" fill="#1A1040"/>
+        <!-- bottom frosting top strip -->
+        <rect x="30" y="283" width="220" height="14" rx="3" fill="#D4AF37" opacity=".25"/>
+        <!-- frosting drip blobs bottom -->
+        <path d="M40,283 Q55,268 68,280 Q82,265 95,278 Q109,264 122,277 Q136,263 150,277 Q164,263 178,278 Q192,265 205,279 Q219,265 232,280 Q244,268 250,283" fill="none" stroke="rgba(245,240,232,.55)" stroke-width="10" stroke-linecap="round"/>
+        <!-- dots -->
+        <circle cx="72" cy="328" r="5.5" fill="#C8726E" opacity=".8"/>
+        <circle cx="107" cy="316" r="4.5" fill="#D4AF37" opacity=".8"/>
+        <circle cx="140" cy="332" r="5.5" fill="#9B8EC4" opacity=".8"/>
+        <circle cx="172" cy="316" r="4.5" fill="#D4AF37" opacity=".8"/>
+        <circle cx="206" cy="328" r="5.5" fill="#C8726E" opacity=".8"/>
+        <!-- pearl string -->
+        <circle cx="55" cy="345" r="2.5" fill="rgba(245,240,232,.5)"/>
+        <circle cx="75" cy="345" r="2.5" fill="rgba(245,240,232,.5)"/>
+        <circle cx="95" cy="345" r="2.5" fill="rgba(245,240,232,.5)"/>
+        <circle cx="115" cy="345" r="2.5" fill="rgba(245,240,232,.5)"/>
+        <circle cx="135" cy="345" r="2.5" fill="rgba(245,240,232,.5)"/>
+        <circle cx="155" cy="345" r="2.5" fill="rgba(245,240,232,.5)"/>
+        <circle cx="175" cy="345" r="2.5" fill="rgba(245,240,232,.5)"/>
+        <circle cx="195" cy="345" r="2.5" fill="rgba(245,240,232,.5)"/>
+        <circle cx="215" cy="345" r="2.5" fill="rgba(245,240,232,.5)"/>
+
+        <!-- MIDDLE TIER -->
+        <rect x="52" y="205" width="176" height="82" rx="4" fill="#13093A"/>
+        <rect x="52" y="203" width="176" height="13" rx="3" fill="#D4AF37" opacity=".2"/>
+        <!-- frosting drips middle -->
+        <path d="M60,203 Q73,190 85,201 Q98,188 110,200 Q123,187 135,199 Q148,186 161,199 Q174,187 186,200 Q199,188 212,201 Q222,190 218,203" fill="none" stroke="rgba(245,240,232,.5)" stroke-width="9" stroke-linecap="round"/>
+        <!-- text -->
+        <text x="140" y="248" text-anchor="middle" font-family="'Cormorant Garamond',Georgia,serif" font-size="11" fill="#D4AF37" opacity=".6" font-style="italic">Happy Birthday</text>
+        <circle cx="86" cy="268" r="4" fill="#D4AF37" opacity=".7"/>
+        <circle cx="115" cy="260" r="3" fill="#C8726E" opacity=".7"/>
+        <circle cx="140" cy="270" r="4" fill="#9B8EC4" opacity=".7"/>
+        <circle cx="165" cy="260" r="3" fill="#C8726E" opacity=".7"/>
+        <circle cx="193" cy="268" r="4" fill="#D4AF37" opacity=".7"/>
+
+        <!-- TOP TIER -->
+        <rect x="78" y="133" width="124" height="73" rx="4" fill="#0C0726"/>
+        <rect x="78" y="131" width="124" height="13" rx="3" fill="#D4AF37" opacity=".3"/>
+        <!-- frosting drips top -->
+        <path d="M85,131 Q97,118 108,129 Q120,116 131,128 Q143,115 155,128 Q167,116 178,129 Q190,118 195,131" fill="none" stroke="rgba(245,240,232,.6)" stroke-width="9" stroke-linecap="round"/>
+        <text x="140" y="175" text-anchor="middle" font-family="'Cormorant Garamond',Georgia,serif" font-size="10" fill="#D4AF37" opacity=".5" font-style="italic">Oluwapelumi</text>
+
+        <!-- CANDLE -->
+        <rect x="131" y="92" width="18" height="44" rx="3" fill="rgba(245,240,232,.9)"/>
+        <!-- candle stripes -->
+        <rect x="131" y="99" width="18" height="3" fill="#D4AF37" opacity=".5"/>
+        <rect x="131" y="109" width="18" height="3" fill="#C8726E" opacity=".5"/>
+        <rect x="131" y="119" width="18" height="3" fill="#9B8EC4" opacity=".5"/>
+        <!-- candle wax drip -->
+        <path d="M131,92 Q128,86 131,82" fill="none" stroke="rgba(245,240,232,.5)" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- Wick -->
+        <line x1="140" y1="92" x2="140" y2="81" stroke="#444" stroke-width="1.5" stroke-linecap="round"/>
+
+        <!-- FLAME -->
+        <g id="flame">
+          <ellipse cx="140" cy="66" rx="14" ry="20" fill="rgba(255,120,0,.18)" class="candle-flame"/>
+          <ellipse cx="140" cy="68" rx="9" ry="16" fill="#FF7200" opacity=".9" class="candle-flame" style="animation-delay:.06s"/>
+          <ellipse cx="140" cy="70" rx="6" ry="12" fill="#FFA500" opacity=".95" class="candle-flame" style="animation-delay:.03s"/>
+          <ellipse cx="140" cy="73" rx="3.5" ry="7" fill="#FFE566" class="candle-flame" style="animation-delay:.09s"/>
+          <ellipse cx="140" cy="76" rx="2" ry="4" fill="white" opacity=".9"/>
+        </g>
+
+        <!-- SMOKE (hidden) -->
+        <g id="smoke" opacity="0">
+          <ellipse cx="140" cy="72" rx="4" ry="7" fill="rgba(180,180,180,.35)"/>
+          <ellipse cx="137" cy="56" rx="5" ry="8" fill="rgba(180,180,180,.25)"/>
+          <ellipse cx="143" cy="40" rx="7" ry="10" fill="rgba(180,180,180,.18)"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="wish-reveal" id="wishReveal">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,4vw,2.2rem);font-weight:300;color:var(--gold);font-style:italic;">
+        ✨ May every wish you made come true ✨
+      </p>
+      <div style="width:60px;height:1px;background:var(--gold);margin:1.5rem auto;opacity:.5"></div>
+      <p style="font-size:.7rem;letter-spacing:.35em;color:rgba(245,240,232,.4);text-transform:uppercase">
+        Scroll down · Your messages await
+      </p>
+    </div>
+  </section>
+
+  <!-- ══ DIVIDER ══ -->
+  <div class="divider" style="margin:2rem auto">
+    <div class="divider-line"></div>
+    <div class="divider-diamond"></div>
+    <div class="divider-line right"></div>
+  </div>
+
+  <!-- ══ MESSAGES ══ -->
+  <section class="messages-section">
+    <div class="reveal" style="text-align:center;margin-bottom:4rem">
+      <p class="section-label">Written for you</p>
+      <h2 class="section-title">Words from the heart</h2>
+    </div>
+
+    <div class="msg-card reveal" style="transition-delay:.1s">
+      <p class="msg-text">
+        Oluwapelumi — your name means <em>"the Lord has given me wealth with this one,"</em> and indeed,
+        every person who has ever stood in your light knows exactly what kind of treasure you are.
+        You are the rare kind of soul who makes the ordinary feel sacred just by being present.
+      </p>
+      <div class="msg-rule"></div>
+    </div>
+
+    <div class="msg-card reveal" style="transition-delay:.2s">
+      <p class="msg-text">
+        There is a warmth that travels ahead of you — it arrives in a room before you do, and lingers
+        long after you've gone. The way you love people: generously, fiercely, without half-measures —
+        it is one of the most beautiful things about you. You don't just care; you carry people.
+      </p>
+      <div class="msg-rule"></div>
+    </div>
+
+    <div class="msg-card reveal" style="transition-delay:.3s">
+      <p class="msg-text">
+        You deserve mornings that greet you with golden light, days that unfold the way you always
+        hoped they would, and nights that cradle you softly. You deserve abundance — in love, in joy,
+        in every dream you've dared to whisper only to yourself in the quiet of 3 a.m.
+      </p>
+      <div class="msg-rule"></div>
+    </div>
+
+    <div class="msg-card reveal" style="transition-delay:.4s">
+      <p class="msg-text">
+        On this day, know that you are not just celebrated — you are <em>cherished</em>. The world is
+        genuinely better because you are in it, and everyone who calls you sister, friend, or beloved
+        carries that truth in the deepest part of their heart.
+      </p>
+      <div class="msg-rule"></div>
+    </div>
+  </section>
+
+  <!-- ══ WORDS CLOUD ══ -->
+  <section class="words-section">
+    <div class="reveal" style="text-align:center;margin-bottom:1rem">
+      <p class="section-label">What you are to this world</p>
+      <h2 class="section-title">The words that describe you</h2>
+    </div>
+    <div class="words-grid">
+      <div class="word-pill reveal" style="transition-delay:.05s">Radiant</div>
+      <div class="word-pill reveal" style="transition-delay:.1s">Irreplaceable</div>
+      <div class="word-pill reveal" style="transition-delay:.15s">Extraordinary</div>
+      <div class="word-pill reveal" style="transition-delay:.2s">Luminous</div>
+      <div class="word-pill reveal" style="transition-delay:.25s">Beloved</div>
+      <div class="word-pill reveal" style="transition-delay:.3s">Graceful</div>
+      <div class="word-pill reveal" style="transition-delay:.35s">Mighty</div>
+      <div class="word-pill reveal" style="transition-delay:.4s">Cherished</div>
+      <div class="word-pill reveal" style="transition-delay:.45s">Brilliant</div>
+      <div class="word-pill reveal" style="transition-delay:.5s">Heaven-Sent</div>
+      <div class="word-pill reveal" style="transition-delay:.55s">A Force of Nature</div>
+      <div class="word-pill reveal" style="transition-delay:.6s">Destined for Greatness</div>
+      <div class="word-pill reveal" style="transition-delay:.65s">Overflowing with Grace</div>
+      <div class="word-pill reveal" style="transition-delay:.7s">The Life of Every Room</div>
+    </div>
+  </section>
+
+  <!-- ══ FINALE ══ -->
+  <section class="finale">
+    <p class="section-label reveal" style="margin-bottom:1rem">with all the love in the world</p>
+    <h2 class="finale-big reveal">
+      Happy Birthday,<br>My Big Sis
+    </h2>
+    <p class="reveal" style="font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,3vw,1.6rem);color:rgba(245,240,232,.5);font-style:italic;margin-top:1.5rem;transition-delay:.3s">
+      May this year be your most beautiful chapter yet.
+    </p>
+    <div class="divider" style="margin:2.5rem auto;max-width:300px">
+      <div class="divider-line"></div>
+      <div class="divider-diamond"></div>
+      <div class="divider-line right"></div>
+    </div>
+    <p class="reveal" style="font-size:.7rem;letter-spacing:.3em;color:rgba(212,175,55,.4);text-transform:uppercase;transition-delay:.5s">
+      From someone who loves you endlessly
+    </p>
+    <button class="celebrate-btn reveal" style="transition-delay:.7s" onclick="launchFireworks()">
+      ✦ Celebrate Again ✦
+    </button>
+  </section>
+
+</div>
+
+<script>
+/* ══ CANVAS SETUP ══ */
+const sC=document.getElementById('stars-canvas'),sX=sC.getContext('2d');
+const pC=document.getElementById('petals-canvas'),pX=pC.getContext('2d');
+const fC=document.getElementById('fireworks-canvas'),fX=fC.getContext('2d');
+let stars=[],petals=[],fwParticles=[],fwActive=false;
+
+function resize(){
+  [sC,pC,fC].forEach(c=>{c.width=innerWidth;c.height=innerHeight});
+  initStars();initPetals();
+}
+
+/* ── STARS ── */
+function initStars(){
+  stars=[];
+  for(let i=0;i<220;i++) stars.push({
+    x:Math.random()*sC.width,y:Math.random()*sC.height,
+    r:Math.random()*1.6+.3,phase:Math.random()*Math.PI*2,
+    spd:Math.random()*.025+.005
+  });
+}
+function drawStars(){
+  sX.clearRect(0,0,sC.width,sC.height);
+  const t=Date.now()*.001;
+  stars.forEach(s=>{
+    const a=.35+.65*Math.abs(Math.sin(t*s.spd*8+s.phase));
+    sX.beginPath();sX.arc(s.x,s.y,s.r,0,Math.PI*2);
+    sX.fillStyle=`rgba(255,255,240,${a})`;sX.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+
+/* ── PETALS ── */
+function mkPetal(rand){
+  return{
+    x:Math.random()*pC.width,
+    y:rand?Math.random()*pC.height:-20,
+    sz:Math.random()*9+4,
+    sx:(Math.random()-.5)*1.2,sy:Math.random()*1.1+.4,
+    rot:Math.random()*Math.PI*2,rs:(Math.random()-.5)*.06,
+    a:Math.random()*.45+.2,
+    col:['#C8726E','#D4AF37','#9B8EC4','#F7E7CE'][Math.floor(Math.random()*4)],
+    shape:Math.random()>.5?'petal':'star',i:Math.random()*100
+  };
+}
+function initPetals(){petals=[];for(let i=0;i<35;i++)petals.push(mkPetal(true));}
+function drawPetals(){
+  pX.clearRect(0,0,pC.width,pC.height);
+  const t=Date.now()*.001;
+  petals.forEach((p,idx)=>{
+    p.x+=p.sx+Math.sin(t+p.i)*.4;p.y+=p.sy;p.rot+=p.rs;
+    if(p.y>pC.height+20)petals[idx]=mkPetal(false);
+    pX.save();pX.translate(p.x,p.y);pX.rotate(p.rot);pX.globalAlpha=p.a;
+    pX.fillStyle=p.col;
+    if(p.shape==='petal'){
+      pX.beginPath();pX.ellipse(0,0,p.sz*.45,p.sz,0,0,Math.PI*2);pX.fill();
+    }else{
+      pX.beginPath();
+      for(let j=0;j<4;j++){const a=(j/4)*Math.PI*2;j===0?pX.moveTo(Math.cos(a)*p.sz,Math.sin(a)*p.sz):pX.lineTo(Math.cos(a)*p.sz,Math.sin(a)*p.sz);}
+      pX.closePath();pX.fill();
+    }
+    pX.restore();
+  });
+  requestAnimationFrame(drawPetals);
+}
+
+/* ── FIREWORKS ── */
+function boom(x,y){
+  const cols=['#D4AF37','#F5E6A3','#C8726E','#FF8C00','#FF6BA6','#9B8EC4','#7BD4C8','#FF5733'];
+  const col=cols[Math.floor(Math.random()*cols.length)];
+  const n=90+Math.floor(Math.random()*50);
+  for(let i=0;i<n;i++){
+    const a=(i/n)*Math.PI*2,spd=Math.random()*7+2;
+    fwParticles.push({x,y,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,a:1,col,sz:Math.random()*3+1,trail:[]});
+  }
+}
+function launchFireworks(){
+  fwActive=true;
+  const count=10;
+  for(let i=0;i<count;i++){
+    setTimeout(()=>{
+      boom(fC.width*(.15+Math.random()*.7),fC.height*(.05+Math.random()*.5));
+    },i*380);
+  }
+  setTimeout(()=>{fwActive=false;},count*380+3000);
+}
+function drawFW(){
+  if(fwParticles.length>0){
+    fX.clearRect(0,0,fC.width,fC.height);
+    fwParticles.forEach((p,i)=>{
+      p.trail.push({x:p.x,y:p.y});if(p.trail.length>6)p.trail.shift();
+      p.x+=p.vx;p.y+=p.vy;p.vy+=.09;p.vx*=.99;p.a-=.017;
+      p.trail.forEach((t,ti)=>{
+        fX.beginPath();fX.arc(t.x,t.y,p.sz*.5,0,Math.PI*2);
+        fX.fillStyle=p.col;fX.globalAlpha=(ti/p.trail.length)*p.a*.4;fX.fill();
+      });
+      fX.beginPath();fX.arc(p.x,p.y,p.sz,0,Math.PI*2);
+      fX.fillStyle=p.col;fX.globalAlpha=p.a;fX.fill();fX.globalAlpha=1;
+    });
+    fwParticles=fwParticles.filter(p=>p.a>0);
+  }else if(!fwActive){fX.clearRect(0,0,fC.width,fC.height);}
+  requestAnimationFrame(drawFW);
+}
+
+/* ── CANDLE ── */
+let blown=false;
+function blowCandle(){
+  if(blown)return;blown=true;
+  const flame=document.getElementById('flame');
+  const smoke=document.getElementById('smoke');
+  const glow=document.getElementById('glow');
+  const instr=document.getElementById('cake-instr');
+
+  /* Whoosh blow animation */
+  flame.style.transition='transform .4s ease, opacity .4s ease';
+  flame.style.transform='scaleX(2.5) scaleY(.3) translateX(18px)';
+  flame.style.opacity='.7';
+  setTimeout(()=>{
+    flame.style.transform='scale(0)';flame.style.opacity='0';
+  },350);
+  setTimeout(()=>{
+    smoke.style.transition='opacity .3s ease';smoke.style.opacity='1';
+    smoke.style.animation='riseSmoke 2.5s ease forwards';
+  },500);
+  if(glow){glow.style.transition='opacity .5s';glow.style.opacity='0';}
+
+  instr.textContent='✨ Your wish has been made ✨';
+  instr.style.color='#C8726E';
+
+  setTimeout(()=>{
+    const wr=document.getElementById('wishReveal');
+    wr.classList.add('show');
+  },900);
+  setTimeout(launchFireworks,1300);
+  spraySparkles();
+}
+
+/* smoke keyframe */
+const smStyle=document.createElement('style');
+smStyle.textContent='@keyframes riseSmoke{0%{opacity:.7;transform:translateY(0) scaleX(1)}100%{opacity:0;transform:translateY(-50px) scaleX(2.5)}}';
+document.head.appendChild(smStyle);
+
+function spraySparkles(){
+  const cake=document.getElementById('cake');
+  const r=cake.getBoundingClientRect();
+  const cx=r.left+r.width/2, cy=r.top+110;
+  for(let i=0;i<28;i++){
+    setTimeout(()=>{
+      const el=document.createElement('div');el.className='sp';
+      const ang=Math.random()*Math.PI*2,dist=Math.random()*100+20;
+      el.style.cssText=`left:${cx}px;top:${cy}px;width:${Math.random()*6+3}px;height:${Math.random()*6+3}px;background:${Math.random()>.5?'#D4AF37':'#C8726E'}`;
+      document.body.appendChild(el);
+      const tx=Math.cos(ang)*dist,ty=Math.sin(ang)*dist;
+      el.animate([
+        {transform:'translate(-50%,-50%) scale(1)',opacity:1},
+        {transform:`translate(calc(-50% + ${tx}px),calc(-50% + ${ty}px)) scale(0)`,opacity:0}
+      ],{duration:900,easing:'ease-out'}).onfinish=()=>el.remove();
+    },i*28);
+  }
+}
+
+/* ── SCROLL REVEAL ── */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* ── INIT ── */
+window.addEventListener('resize',resize);
+resize();
+drawStars();drawPetals();drawFW();
+
+/* Auto sparkle on load */
+setTimeout(launchFireworks,3500);
+</script>
+</body>
+</html>
